@@ -4,6 +4,8 @@
 ![Languages](https://img.shields.io/badge/界面语言-13%20种-2ea44f)
 ![No Cloud](https://img.shields.io/badge/数据-只存本机-important)
 ![Free](https://img.shields.io/badge/价格-免费-blueviolet)
+[![版本](https://img.shields.io/github/v/release/CC010413/clipboard-history-manager?label=版本&color=blueviolet)](https://github.com/CC010413/clipboard-history-manager/releases/latest)
+[![下载](https://img.shields.io/badge/下载-Windows%20安装包-2ea44f)](https://github.com/CC010413/clipboard-history-manager/releases/latest)
 
 **剪贴板历史管理器**是一款 Windows 桌面工具：你在任何软件里复制过的文字、图片、链接、文件，它都悄悄记下来；需要时按一下 `Ctrl+Shift+V`，搜索、预览、回车粘贴。
 
@@ -87,3 +89,4 @@
 
 ```powershell
 Get-FileHash .\ClipboardHistoryManager-1.9.7-setup.exe -Algorithm SHA256
+```
