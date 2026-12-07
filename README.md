@@ -57,13 +57,13 @@
 
 ## 下载安装
 
-**[⬇ 下载 ClipboardHistoryManager-1.8.1-setup.exe](https://github.com/CC010413/clipboard-history-manager/releases/download/v1.8.1/ClipboardHistoryManager-1.8.1-setup.exe)**（89.8 MB）
+**[⬇ 下载 ClipboardHistoryManager-1.9.7-setup.exe](https://github.com/CC010413/clipboard-history-manager/releases/download/v1.9.7/ClipboardHistoryManager-1.9.7-setup.exe)**（89.9 MB）
 
 1. 双击安装，装到当前用户目录，不需要管理员权限
 2. 若弹出 SmartScreen，点「更多信息」→「仍要运行」
 3. 安装完成后常驻托盘，开机自启可在设置里关闭
 
-静默安装：`ClipboardHistoryManager-1.8.1-setup.exe /S`
+静默安装：`ClipboardHistoryManager-1.9.7-setup.exe /S`
 
 ## 系统要求
 
@@ -82,8 +82,8 @@
 
 ## 文件校验
 
-- 大小：94,207,582 字节
-- SHA256：`fb3a3e2dc3cfb2cccfcc8709b021a28a615d4f0b7144c82632a739e594b707fc`
+- 大小：94,255,416 字节
+- SHA256：`94cfe58edd4aeb96ab02050334271b55b2c16b8af2a7bf3797d34680221f84b4`
 
 ```powershell
-Get-FileHash .\ClipboardHistoryManager-1.8.1-setup.exe -Algorithm SHA256
+Get-FileHash .\ClipboardHistoryManager-1.9.7-setup.exe -Algorithm SHA256
