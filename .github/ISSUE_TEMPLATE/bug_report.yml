@@ -1,0 +1,52 @@
+name: 问题反馈
+description: 报告安装、运行或界面问题
+ title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请先确认使用的是最新版本，并尽量提供可复现步骤。
+        请勿粘贴密码、Token 或真实剪贴板隐私内容。
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 设置页或安装包文件名中的版本号
+      placeholder: 1.9.12
+    validations:
+      required: true
+
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows 版本
+      options:
+        - Windows 11
+        - Windows 10
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开...
+        2. 点击...
+        3. 出现...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 截图或日志
+      description: 可直接拖入图片；请先移除隐私内容。
