@@ -17,7 +17,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete-asset v1.9.12 "-1.9.12-.exe" --repo "${{ github.repository }}" --yes
+          gh api -X DELETE "repos/${{ github.repository }}/releases/assets/872917250"
           curl -fL --retry 3 -o clipboard-history-manager-1.9.12-setup.exe "https://aka.doubaocdn.com/s/0dkVy6WFTB"
           echo "f5099a184df31e568854f47248c017c4cbe9a86180f4b6a1b996fa719922e716  clipboard-history-manager-1.9.12-setup.exe" | sha256sum -c -
           gh release upload v1.9.12 clipboard-history-manager-1.9.12-setup.exe --repo "${{ github.repository }}" --clobber
