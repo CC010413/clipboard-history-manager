@@ -2,14 +2,14 @@
 
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4?logo=windows)
 ![Languages](https://img.shields.io/badge/界面语言-13%20种-2ea44f)
-![No Cloud](https://img.shields.io/badge/数据-只存本机-important)
+![Local First](https://img.shields.io/badge/数据-本地优先-important)
 ![Free](https://img.shields.io/badge/价格-免费-blueviolet)
-[![版本](https://img.shields.io/github/v/release/CC010413/clipboard-history-manager?label=版本&color=blueviolet)](https://github.com/CC010413/clipboard-history-manager/releases/latest)
-[![下载](https://img.shields.io/badge/下载-Windows%20安装包-2ea44f)](https://github.com/CC010413/clipboard-history-manager/releases/latest)
+![版本](https://img.shields.io/badge/版本-1.9.11-blueviolet)
+[![下载](https://img.shields.io/badge/下载-Windows%20安装包-2ea44f)](https://aka.doubaocdn.com/s/1zvQXCL9od)
 
 **剪贴板历史管理器**是一款 Windows 桌面工具：你在任何软件里复制过的文字、图片、链接、文件，它都悄悄记下来；需要时按一下 `Ctrl+Shift+V`，搜索、预览、回车粘贴。
 
-没有账号，没有云端，没有广告。所有记录只躺在你自己的硬盘里。
+默认只把记录放在本机硬盘里，不登录也能完整使用；需要多台电脑对齐时，再主动开启云端同步。没有广告，没有遥测。
 
 ## 它解决什么问题
 
@@ -36,8 +36,8 @@
 **隐私与加密**
 可设主密码，历史与图片以 AES-256-GCM 加密保存；支持来源应用忽略名单，密码管理器、银行客户端的内容不记录。
 
-**备份与多机同步**
-一键导出 / 导入 JSON 备份（含图片，按条目 ID 去重合并）；把同步文件夹指向网盘或共享目录，多台电脑 15 秒内自动对齐。
+**本地备份 + 可选云端同步**
+一键导出 / 导入 JSON 备份（含图片，按条目 ID 去重合并）；也可以登录云端同步，按文本、图片、链接、网页、富文本、文件选择要同步的类型，并给每台设备设置每日上传上限。
 
 **回收站与恢复**
 删除先进回收站，误删可还原；清空前会留快照，不会一键清空无法挽回。
@@ -59,13 +59,15 @@
 
 ## 下载安装
 
-**[⬇ 下载 ClipboardHistoryManager-1.9.7-setup.exe](https://github.com/CC010413/clipboard-history-manager/releases/download/v1.9.7/ClipboardHistoryManager-1.9.7-setup.exe)**（89.9 MB）
+**[⬇ 下载 剪贴板历史管理器-1.9.11-安装版.exe](https://aka.doubaocdn.com/s/1zvQXCL9od)**（89.85 MB）
+
+历史版本见 [GitHub Releases](https://github.com/CC010413/clipboard-history-manager/releases)。
 
 1. 双击安装，装到当前用户目录，不需要管理员权限
 2. 若弹出 SmartScreen，点「更多信息」→「仍要运行」
 3. 安装完成后常驻托盘，开机自启可在设置里关闭
 
-静默安装：`ClipboardHistoryManager-1.9.7-setup.exe /S`
+静默安装：`剪贴板历史管理器-1.9.11-安装版.exe /S`
 
 ## 系统要求
 
@@ -73,16 +75,33 @@
 | --- | --- |
 | 系统 | Windows 10 / 11（x64） |
 | 磁盘 | 约 250 MB（含 OCR 语言包） |
-| 网络 | 安装后可完全离线 |
+| 网络 | 本地功能可完全离线；云端同步需要联网 |
 
 ## 数据与隐私
 
-- 数据目录：`%APPDATA%\clipboard-history-manager`
-- 不联网、不上传、无遥测；同步只走你自己指定的文件夹
-- 卸载不会自动删除历史，重装后仍在
+- 本地数据目录：`%APPDATA%\clipboard-history-manager`
+- 默认不上传；只有你主动登录云端同步并勾选内容类型后，才会同步对应记录
+- 云端支持按设备设置每日上传条数上限，避免无控制地写入
+- 无广告、无遥测；卸载不会自动删除本地历史，重装后仍在
 - 升级前建议在设置里导出一次 JSON 备份
 
 ## 更新日志
+
+### 1.9.11（2026-12-13）
+
+- 云端额度条改为按百分比变化重播，从左擦除生长，不再闪一下
+- 顶栏同步状态胶囊定宽，文字交叉淡入，切换“同步中 / 已同步 / 未登录”不跳宽
+- 设置页新增本地存储构成条，历史、图片、缩略图、OCR 占比一眼可见
+- 每个类型限额下增加 2px 使用比例线，80% 琥珀、100% 红色
+- 设置面板打开时长压到 300ms，分区错峰入场
+- 列表卡片入场压缩到 300ms 内，减少等待感
+- 补齐“减少动效”支持：关动画但保留终态，图形只用 transform / clip-path / opacity
+
+### 1.9.10（2026-12-11）
+
+- 保留期限等数值输入改为可输入的文本数值框，失焦、回车、关闭设置都会提交
+- 云端同步卡片重新排版，信息分组更清楚
+- 顶栏原“立即同步到共享文件夹”圆钮改为云端同步状态胶囊
 
 ### 1.9.7（2026-12-07）
 
@@ -95,9 +114,9 @@
 
 ## 文件校验
 
-- 大小：94,255,416 字节
-- SHA256：`94cfe58edd4aeb96ab02050334271b55b2c16b8af2a7bf3797d34680221f84b4`
+- 大小：94,217,094 字节
+- SHA256：`d7b9835908a2abb488ff72d511d11f024c45d5ab4668c39514ca8b6b67f6992c`
 
 ```powershell
-Get-FileHash .\ClipboardHistoryManager-1.9.7-setup.exe -Algorithm SHA256
+Get-FileHash .\剪贴板历史管理器-1.9.11-安装版.exe -Algorithm SHA256
 ```
