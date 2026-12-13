@@ -4,8 +4,8 @@
 ![Languages](https://img.shields.io/badge/界面语言-13%20种-2ea44f)
 ![Local First](https://img.shields.io/badge/数据-本地优先-important)
 ![Free](https://img.shields.io/badge/价格-免费-blueviolet)
-![版本](https://img.shields.io/badge/版本-1.9.11-blueviolet)
-[![下载](https://img.shields.io/badge/下载-Windows%20安装包-2ea44f)](https://aka.doubaocdn.com/s/1zvQXCL9od)
+![版本](https://img.shields.io/badge/版本-1.9.12-blueviolet)
+[![下载](https://img.shields.io/badge/下载-Windows%20安装包-2ea44f)](https://aka.doubaocdn.com/s/0dkVy6WFTB)
 
 **剪贴板历史管理器**是一款 Windows 桌面工具：你在任何软件里复制过的文字、图片、链接、文件，它都悄悄记下来；需要时按一下 `Ctrl+Shift+V`，搜索、预览、回车粘贴。
 
@@ -59,7 +59,7 @@
 
 ## 下载安装
 
-**[⬇ 下载 剪贴板历史管理器-1.9.11-安装版.exe](https://aka.doubaocdn.com/s/1zvQXCL9od)**（89.85 MB）
+**[⬇ 下载 剪贴板历史管理器-1.9.12-安装版.exe](https://aka.doubaocdn.com/s/0dkVy6WFTB)**（89.86 MB）
 
 历史版本见 [GitHub Releases](https://github.com/CC010413/clipboard-history-manager/releases)。
 
@@ -67,7 +67,7 @@
 2. 若弹出 SmartScreen，点「更多信息」→「仍要运行」
 3. 安装完成后常驻托盘，开机自启可在设置里关闭
 
-静默安装：`剪贴板历史管理器-1.9.11-安装版.exe /S`
+静默安装：`剪贴板历史管理器-1.9.12-安装版.exe /S`
 
 ## 系统要求
 
@@ -86,6 +86,13 @@
 - 升级前建议在设置里导出一次 JSON 备份
 
 ## 更新日志
+
+### 1.9.12（2026-12-13）
+
+- 云端同步卡片改为双栏控制台：左侧放账号、同步状态、立即同步、自动同步与退出登录，右侧放同步内容与每日额度
+- 同步内容改为 2 列 3 行，额度合并成单张卡，每日上传上限内联显示，减少重复信息
+- 设置面板窄于 520px 时自动折叠为单栏；未登录时仍保持双列表单
+- 修复未登录表单输入框内容盒溢出，输入框不再超出卡片边界
 
 ### 1.9.11（2026-12-13）
 
@@ -114,9 +121,9 @@
 
 ## 文件校验
 
-- 大小：94,217,094 字节
-- SHA256：`d7b9835908a2abb488ff72d511d11f024c45d5ab4668c39514ca8b6b67f6992c`
+- 大小：94,223,955 字节
+- SHA256：`f5099a184df31e568854f47248c017c4cbe9a86180f4b6a1b996fa719922e716`
 
 ```powershell
-Get-FileHash .\剪贴板历史管理器-1.9.11-安装版.exe -Algorithm SHA256
+Get-FileHash .\剪贴板历史管理器-1.9.12-安装版.exe -Algorithm SHA256
 ```
