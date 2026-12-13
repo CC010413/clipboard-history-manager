@@ -1,6 +1,6 @@
 name: 问题反馈
 description: 报告安装、运行或界面问题
- title: "[Bug] "
+title: "[Bug] "
 labels: ["bug"]
 body:
   - type: markdown
