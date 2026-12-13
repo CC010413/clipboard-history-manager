@@ -5,7 +5,7 @@
 ![Local First](https://img.shields.io/badge/数据-本地优先-important)
 ![Free](https://img.shields.io/badge/价格-免费-blueviolet)
 ![版本](https://img.shields.io/badge/版本-1.9.12-blueviolet)
-[![下载](https://img.shields.io/badge/下载-Windows%20安装包-2ea44f)](https://aka.doubaocdn.com/s/0dkVy6WFTB)
+[![下载](https://img.shields.io/badge/下载-Windows%20安装包-2ea44f)](https://github.com/CC010413/clipboard-history-manager/releases/download/v1.9.12/clipboard-history-manager-1.9.12-setup.exe)
 
 **剪贴板历史管理器**是一款 Windows 桌面工具：你在任何软件里复制过的文字、图片、链接、文件，它都悄悄记下来；需要时按一下 `Ctrl+Shift+V`，搜索、预览、回车粘贴。
 
@@ -63,7 +63,9 @@
 
 ## 下载安装
 
-**[⬇ 下载 剪贴板历史管理器-1.9.12-安装版.exe](https://aka.doubaocdn.com/s/0dkVy6WFTB)**（89.86 MB）
+**[⬇ 下载 clipboard-history-manager-1.9.12-setup.exe](https://github.com/CC010413/clipboard-history-manager/releases/download/v1.9.12/clipboard-history-manager-1.9.12-setup.exe)**（89.86 MB）
+
+CDN 备用：[直接下载](https://aka.doubaocdn.com/s/0dkVy6WFTB)
 
 历史版本见 [GitHub Releases](https://github.com/CC010413/clipboard-history-manager/releases)。
 
@@ -71,7 +73,7 @@
 2. 若弹出 SmartScreen，点「更多信息」→「仍要运行」
 3. 安装完成后常驻托盘，开机自启可在设置里关闭
 
-静默安装：`剪贴板历史管理器-1.9.12-安装版.exe /S`
+静默安装：`clipboard-history-manager-1.9.12-setup.exe /S`
 
 ## 系统要求
 
@@ -127,5 +129,5 @@
 - SHA256：`f5099a184df31e568854f47248c017c4cbe9a86180f4b6a1b996fa719922e716`
 
 ```powershell
-Get-FileHash .\剪贴板历史管理器-1.9.12-安装版.exe -Algorithm SHA256
+Get-FileHash .\clipboard-history-manager-1.9.12-setup.exe -Algorithm SHA256
 ```
