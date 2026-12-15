@@ -1,0 +1,51 @@
+name: Release 2.6.11
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-2.6.11.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release assets
+        run: |
+          mkdir -p release
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.6.11-setup.exe "https://aka.doubaocdn.com/s/gZVOslgHc8"
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.6.11-setup.exe.blockmap "https://aka.doubaocdn.com/s/Yje6LUvuvV"
+          curl -fL --retry 3 --retry-delay 2 -o release/latest.yml "https://aka.doubaocdn.com/s/sjifdAodod"
+          ls -lh release
+          sha256sum release/clipboard-history-manager-2.6.11-setup.exe
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.6.11
+          name: 2.6.11
+          body: |
+            ## 2.6.11
+
+            - 修复点击右上角 `×` 关闭设置时仍会闪一下的问题
+            - 设置遮罩与设置面板的退场时长改为完全一致，避免遮罩先透明、面板残留约 40ms 的“幽灵”闪动
+            - 保留 2.6.10 的点击穿透修复与现有视觉布局
+
+            ### 安装
+
+            下载下方安装包，双击安装到当前用户目录，无需管理员权限。
+
+            ### 校验
+
+            - 大小：125,030,924 字节
+            - SHA256：EF597B1723AE0CF72B2FD721F7C8FB668A206B8D46CEE8F4AE0F5DE249450B7A
+          files: |
+            release/clipboard-history-manager-2.6.11-setup.exe
+            release/clipboard-history-manager-2.6.11-setup.exe.blockmap
+            release/latest.yml
+          draft: false
+          prerelease: false
+          make_latest: true
