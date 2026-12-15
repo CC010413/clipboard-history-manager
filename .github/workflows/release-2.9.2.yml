@@ -1,0 +1,55 @@
+name: Release 2.9.2
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-2.9.2.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release assets
+        run: |
+          mkdir -p release
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.9.2-setup.exe "https://aka.doubaocdn.com/s/2TWbj9IMpw"
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.9.2-setup.exe.blockmap "https://aka.doubaocdn.com/s/ebjZe8lu8N"
+          curl -fL --retry 3 --retry-delay 2 -o release/latest.yml "https://aka.doubaocdn.com/s/LBErTECkkY"
+          ls -lh release
+          echo "AE9E0B15DDE28ABB15649BC22CE45F04D2D91D184EABEA9BE9B11739B05204A5  release/clipboard-history-manager-2.9.2-setup.exe" | sha256sum -c -
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.9.2
+          name: 2.9.2
+          body: |
+            ## 2.9.2
+
+            - 修复 2.9.1 卡片右键菜单「编辑备注 / 标签」点击无反应：适配新版卡片结构，直接调用卡片编辑回调，并保留预览面板编辑入口兜底。
+            - 修复右键菜单「置顶 / 取消置顶」因按钮文案动态变化而匹配不到的问题。
+            - 基于 2.9.1 正式代码重新打包，恢复 asar 完整性校验，自动更新元数据正常。
+
+            ### 安装
+
+            下载下方安装包，双击安装到当前用户目录，无需管理员权限。
+
+            ### 自动更新
+
+            已安装 2.9.x 的客户端会通过 latest.yml 收到本次更新；2.6.x 及更早版本也可直接升级。
+
+            ### 校验
+
+            - 大小：125,039,609 字节
+            - SHA256：AE9E0B15DDE28ABB15649BC22CE45F04D2D91D184EABEA9BE9B11739B05204A5
+          files: |
+            release/clipboard-history-manager-2.9.2-setup.exe
+            release/clipboard-history-manager-2.9.2-setup.exe.blockmap
+            release/latest.yml
+          draft: false
+          prerelease: false
+          make_latest: true
