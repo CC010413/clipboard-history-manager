@@ -1,0 +1,56 @@
+name: Release 2.9.5
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-2.9.5.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release assets
+        run: |
+          mkdir -p release
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.9.5-setup.exe "https://aka.doubaocdn.com/s/U8zUZlZ20B"
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.9.5-setup.exe.blockmap "https://aka.doubaocdn.com/s/B6r1xxPYpz"
+          curl -fL --retry 3 --retry-delay 2 -o release/latest.yml "https://aka.doubaocdn.com/s/c3q9qCdlHF"
+          ls -lh release
+          echo "6C311CDF6DBB0EB70A291C42FD684A3117ABDCDFC8389B0954B875E281F66D99  release/clipboard-history-manager-2.9.5-setup.exe" | sha256sum -c -
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.9.5
+          name: 2.9.5
+          body: |
+            ## 2.9.5
+
+            - 修复系统开启「减少动效」时关闭「编辑备注 / 标签」弹窗的跳闪：此前该模式下弹窗与遮罩在同一帧整体消失，看起来就是"跳"一下；现在保留约 130ms 的纯淡出（不做位移与缩放），遮罩与弹窗逐帧同步消失。
+            - 关闭预览面板在「减少动效」下同样改为约 120ms 的列宽 + 淡出过渡，不再瞬断。
+            - 正常动画模式下的表现与 2.9.3 一致（弹窗约 186ms、预览约 190ms），未做改动。
+            - 基于 2.9.4 构建，包含上一版本的全部改动。
+
+            ### 安装
+
+            下载下方安装包，双击安装到当前用户目录，无需管理员权限。
+
+            ### 自动更新
+
+            已安装 2.9.x 的客户端会通过 latest.yml 收到本次更新。
+
+            ### 校验
+
+            - 大小：125,041,684 字节
+            - SHA256：6C311CDF6DBB0EB70A291C42FD684A3117ABDCDFC8389B0954B875E281F66D99
+          files: |
+            release/clipboard-history-manager-2.9.5-setup.exe
+            release/clipboard-history-manager-2.9.5-setup.exe.blockmap
+            release/latest.yml
+          draft: false
+          prerelease: false
+          make_latest: true
