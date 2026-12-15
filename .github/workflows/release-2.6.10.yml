@@ -1,0 +1,53 @@
+name: Release 2.6.10
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-2.6.10.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release assets
+        env:
+          R2_BASE: https://pub-1b5753cd7b104d2d95edecde19ce60f4.r2.dev
+        run: |
+          mkdir -p release
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.6.10-setup.exe "$R2_BASE/clipboard-history-manager-2.6.10-setup.exe"
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.6.10-setup.exe.blockmap "$R2_BASE/clipboard-history-manager-2.6.10-setup.exe.blockmap"
+          curl -fL --retry 3 --retry-delay 2 -o release/latest.yml "$R2_BASE/latest.yml"
+          ls -lh release
+          sha256sum release/clipboard-history-manager-2.6.10-setup.exe
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.6.10
+          name: 2.6.10
+          body: |
+            ## 2.6.10
+
+            - 修复关闭设置抽屉时点击穿透到底层列表、造成界面闪一下的问题
+            - 设置、清除确认、编辑记录、应用选择等遮罩层统一改为 click 关闭，避免 mouseup/click 落到下层控件
+            - 保留现有视觉与动效，不改变设置布局
+
+            ### 安装
+
+            下载下方安装包，双击安装到当前用户目录，无需管理员权限。
+
+            ### 校验
+
+            - 大小：125,030,835 字节
+            - SHA256：DE6EA3A751B27F7488863B985B726A3005324982578147AE3CC1D24B19FEB6A0
+          files: |
+            release/clipboard-history-manager-2.6.10-setup.exe
+            release/clipboard-history-manager-2.6.10-setup.exe.blockmap
+            release/latest.yml
+          draft: false
+          prerelease: false
+          make_latest: true
