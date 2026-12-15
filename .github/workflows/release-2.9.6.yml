@@ -1,0 +1,56 @@
+name: Release 2.9.6
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-2.9.6.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release assets
+        run: |
+          mkdir -p release
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.9.6-setup.exe "https://aka.doubaocdn.com/s/F1y0CSMKWo"
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.9.6-setup.exe.blockmap "https://aka.doubaocdn.com/s/f4T6ewj30h"
+          curl -fL --retry 3 --retry-delay 2 -o release/latest.yml "https://aka.doubaocdn.com/s/YRXUWoVOWp"
+          ls -lh release
+          echo "231AF8D3914EDC09C222A8E20376F6389446C9DFB5BB5B084B93BA5E292B600B  release/clipboard-history-manager-2.9.6-setup.exe" | sha256sum -c -
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.9.6
+          name: 2.9.6
+          body: |
+            ## 2.9.6
+
+            - 关闭「编辑备注 / 标签」弹窗不再跳闪：系统开启「减少动效」时，不再对整块弹窗做透明度动画（这类显卡重建大面积透明层会漏帧），改为约 200ms 的缩小下移；遮罩改用实色渐隐同步变亮，弹窗退场和背景变亮同时结束。
+            - 关闭预览面板不再闪、不再在底部冒出横向滚动条：面板不再先淡出、列表再慢慢变宽（中间会出现"面板没了、列表还没铺满"的空白帧），改为同一帧内面板隐藏 + 第三列归零 + 列表铺满，并持续压制到面板真正卸载，关闭后不再回弹。
+            - 正常动画模式（未开启减少动效）的观感与 2.9.5 保持一致。
+            - 基于 2.9.5 构建，包含此前全部修复。
+
+            ### 安装
+
+            下载下方安装包，双击安装到当前用户目录，无需管理员权限。
+
+            ### 自动更新
+
+            已安装 2.9.x 的客户端会通过 latest.yml 收到本次更新。
+
+            ### 校验
+
+            - 大小：125,042,341 字节
+            - SHA256：231AF8D3914EDC09C222A8E20376F6389446C9DFB5BB5B084B93BA5E292B600B
+          files: |
+            release/clipboard-history-manager-2.9.6-setup.exe
+            release/clipboard-history-manager-2.9.6-setup.exe.blockmap
+            release/latest.yml
+          draft: false
+          prerelease: false
+          make_latest: true
