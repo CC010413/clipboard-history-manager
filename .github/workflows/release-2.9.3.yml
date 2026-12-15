@@ -1,0 +1,55 @@
+name: Release 2.9.3
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-2.9.3.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release assets
+        run: |
+          mkdir -p release
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.9.3-setup.exe "https://aka.doubaocdn.com/s/lHrNMCE66J"
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.9.3-setup.exe.blockmap "https://aka.doubaocdn.com/s/d1Tp4BNAOL"
+          curl -fL --retry 3 --retry-delay 2 -o release/latest.yml "https://aka.doubaocdn.com/s/pfFPj7seVU"
+          ls -lh release
+          echo "E9D142703F5F0B6B816B39597691EAE3C424AC7D2D2B3E73C40183F797E64F8B  release/clipboard-history-manager-2.9.3-setup.exe" | sha256sum -c -
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.9.3
+          name: 2.9.3
+          body: |
+            ## 2.9.3
+
+            - 修复关闭预览面板时整页跳闪：面板收起改为列宽 + 淡出过渡（约 190ms），列表平滑铺满，卡片宽度连续变化；点按钮关闭与 Esc 关闭走同一套收起动画。
+            - 修复关闭编辑记录弹窗时的闪动：此前遮罩（161ms）比弹窗（186ms）先退完，白色弹窗会裸露在列表上再消失；现把遮罩退场延长到约 194ms，两者同帧消失。
+            - 修复系统开启「减少动效」时预览面板关闭可能无响应的问题（该模式下不做拦截，直接走原生关闭）。
+
+            ### 安装
+
+            下载下方安装包，双击安装到当前用户目录，无需管理员权限。
+
+            ### 自动更新
+
+            已安装 2.9.x 的客户端会通过 latest.yml 收到本次更新。
+
+            ### 校验
+
+            - 大小：125,040,356 字节
+            - SHA256：E9D142703F5F0B6B816B39597691EAE3C424AC7D2D2B3E73C40183F797E64F8B
+          files: |
+            release/clipboard-history-manager-2.9.3-setup.exe
+            release/clipboard-history-manager-2.9.3-setup.exe.blockmap
+            release/latest.yml
+          draft: false
+          prerelease: false
+          make_latest: true
