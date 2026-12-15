@@ -1,0 +1,58 @@
+name: Release 2.6.9
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-2.6.9.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release assets
+        env:
+          R2_BASE: https://pub-1b5753cd7b104d2d95edecde19ce60f4.r2.dev
+        run: |
+          mkdir -p release
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.6.9-setup.exe "$R2_BASE/clipboard-history-manager-2.6.9-setup.exe"
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.6.9-setup.exe.blockmap "$R2_BASE/clipboard-history-manager-2.6.9-setup.exe.blockmap"
+          curl -fL --retry 3 --retry-delay 2 -o release/latest.yml "$R2_BASE/latest.yml"
+          ls -lh release
+          sha256sum release/clipboard-history-manager-2.6.9-setup.exe
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.6.9
+          name: 2.6.9
+          body: |
+            ## 2.6.9
+
+            - 接入 GitHub Release 固定源自动更新（`releases/latest/download`）
+            - 启动后台检查更新，下载完成后提示重启安装
+            - 托盘菜单新增“检查更新…”
+            - 继续沿用 2.6.8 的 Electron 43.9.2 与安全 fuses 配置
+
+            ### 安装
+
+            下载下方安装包，双击安装到当前用户目录，无需管理员权限。
+
+            ### 自动更新
+
+            已安装 2.6.9 的用户，后续版本会从本仓库最新 Release 自动检查、下载并提示安装。
+
+            ### 校验
+
+            - 大小：125,030,307 字节
+            - SHA256：见 Actions 日志或 Release 资产
+          files: |
+            release/clipboard-history-manager-2.6.9-setup.exe
+            release/clipboard-history-manager-2.6.9-setup.exe.blockmap
+            release/latest.yml
+          draft: false
+          prerelease: false
+          make_latest: true
