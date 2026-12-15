@@ -1,0 +1,52 @@
+name: Release 2.6.13
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-2.6.13.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release assets
+        run: |
+          mkdir -p release
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.6.13-setup.exe "https://aka.doubaocdn.com/s/ej0ghdmnpp"
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.6.13-setup.exe.blockmap "https://aka.doubaocdn.com/s/vCQZprDGX2"
+          curl -fL --retry 3 --retry-delay 2 -o release/latest.yml "https://aka.doubaocdn.com/s/nHBQV7Gnfw"
+          ls -lh release
+          sha256sum release/clipboard-history-manager-2.6.13-setup.exe
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.6.13
+          name: 2.6.13
+          body: |
+            ## 2.6.13
+
+            - 彻底修复部分电脑（特定显卡/驱动）关闭设置时“闪一下”的问题
+            - 根因是遮罩的 `backdrop-filter` 模糊层和大面积 `opacity` 退场动画在该类显卡上会漏帧，导致面板先整块消失、再整块回来再淡出
+            - 设置遮罩改为实色遮罩（不再做背景模糊），关闭过程不再淡化整块面板，只保留轻微缩放的位移收尾
+            - 视觉布局、开关与交互均保持不变；2.6.10 的点击穿透修复继续保留
+
+            ### 安装
+
+            下载下方安装包，双击安装到当前用户目录，无需管理员权限。
+
+            ### 校验
+
+            - 大小：125,031,192 字节
+            - SHA256：E0E9D3DB636190FD478AC01F1BCE699EA74052DF7FFC2E1DF33D314FEBCCF4A7
+          files: |
+            release/clipboard-history-manager-2.6.13-setup.exe
+            release/clipboard-history-manager-2.6.13-setup.exe.blockmap
+            release/latest.yml
+          draft: false
+          prerelease: false
+          make_latest: true
