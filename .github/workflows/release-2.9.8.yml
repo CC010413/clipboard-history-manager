@@ -15,10 +15,23 @@ jobs:
     steps:
       - name: Download release assets
         run: |
+          set -euo pipefail
           mkdir -p release
-          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.9.8-setup.exe "https://aka.doubaocdn.com/s/kXFMGZzal0"
-          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.9.8-setup.exe.blockmap "https://aka.doubaocdn.com/s/EB1fdW5img"
-          curl -fL --retry 3 --retry-delay 2 -o release/latest.yml "https://aka.doubaocdn.com/s/lDGaUGJtCy"
+          fetch() {
+            out="$1"; url="$2"
+            for i in 1 2 3 4 5; do
+              echo "attempt $i: $out"
+              rm -f "$out"
+              if curl -fL --retry 5 --retry-delay 3 --connect-timeout 30 --speed-time 60 --speed-limit 1024 -o "$out" "$url"; then
+                return 0
+              fi
+              sleep 3
+            done
+            return 1
+          }
+          fetch release/clipboard-history-manager-2.9.8-setup.exe "https://aka.doubaocdn.com/s/kXFMGZzal0"
+          fetch release/clipboard-history-manager-2.9.8-setup.exe.blockmap "https://aka.doubaocdn.com/s/EB1fdW5img"
+          fetch release/latest.yml "https://aka.doubaocdn.com/s/lDGaUGJtCy"
           ls -lh release
           echo "74F18A69DD0A7F474C9FA0D7014EF44B472FD6C184D78CB80B5608FD9901E7C3  release/clipboard-history-manager-2.9.8-setup.exe" | sha256sum -c -
 
