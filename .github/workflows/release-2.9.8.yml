@@ -1,0 +1,55 @@
+name: Release 2.9.8
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-2.9.8.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release assets
+        run: |
+          mkdir -p release
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.9.8-setup.exe "https://aka.doubaocdn.com/s/kXFMGZzal0"
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.9.8-setup.exe.blockmap "https://aka.doubaocdn.com/s/EB1fdW5img"
+          curl -fL --retry 3 --retry-delay 2 -o release/latest.yml "https://aka.doubaocdn.com/s/lDGaUGJtCy"
+          ls -lh release
+          echo "74F18A69DD0A7F474C9FA0D7014EF44B472FD6C184D78CB80B5608FD9901E7C3  release/clipboard-history-manager-2.9.8-setup.exe" | sha256sum -c -
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.9.8
+          name: 2.9.8
+          body: |
+            ## 2.9.8
+
+            - 「重复内容冷却」改为只按剪贴板正文判定：只要正文完全一样就算同一内容，不再区分来源应用、纯文本 / HTML / RTF 格式，也不再区分链接与纯文本类型。
+            - 冷却时间内从任意应用反复复制同一段正文只记一条；图片仍按图片内容判定。
+            - 基于 2.9.7 构建，包含此前全部修复。
+
+            ### 安装
+
+            下载下方安装包，双击安装到当前用户目录，无需管理员权限。
+
+            ### 自动更新
+
+            已安装 2.9.x 的客户端会通过 latest.yml 收到本次更新。
+
+            ### 校验
+
+            - 大小：119,152,494 字节
+            - SHA256：74F18A69DD0A7F474C9FA0D7014EF44B472FD6C184D78CB80B5608FD9901E7C3
+          files: |
+            release/clipboard-history-manager-2.9.8-setup.exe
+            release/clipboard-history-manager-2.9.8-setup.exe.blockmap
+            release/latest.yml
+          draft: false
+          prerelease: false
+          make_latest: true
