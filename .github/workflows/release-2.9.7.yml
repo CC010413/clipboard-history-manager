@@ -1,0 +1,57 @@
+name: Release 2.9.7
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-2.9.7.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release assets
+        run: |
+          mkdir -p release
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.9.7-setup.exe "https://aka.doubaocdn.com/s/SPMFUulOtp"
+          curl -fL --retry 3 --retry-delay 2 -o release/clipboard-history-manager-2.9.7-setup.exe.blockmap "https://aka.doubaocdn.com/s/OM0PtejGeT"
+          curl -fL --retry 3 --retry-delay 2 -o release/latest.yml "https://aka.doubaocdn.com/s/vdbZOeAf4o"
+          ls -lh release
+          echo "9DC343EABAD1DA7BBE8ACE5BF718DC74E23B5E81A0BB4A1E42B8E9AAC0040420  release/clipboard-history-manager-2.9.7-setup.exe" | sha256sum -c -
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.9.7
+          name: 2.9.7
+          body: |
+            ## 2.9.7
+
+            - 编辑备注 / 标签 / 编辑记录弹窗关闭不再跳闪：退场不再倒放入场动画，改为独立的平缓退出动画（约 180ms，前后对称缓动），遮罩与弹窗同曲线、同时结束，不再出现「弹窗先消失、遮罩多留一帧」。
+            - 关闭预览面板不再硬切、底部不再出现横向滚动条：面板淡出右滑与第三列收窄、列表铺开同步过渡（约 190ms），过渡期间隐藏横向溢出；关闭按钮、切换预览与 Esc 三条路径一致。
+            - 右键菜单点击「编辑备注 / 编辑标签」后立即收起，不再悬浮滞留在弹窗上方。
+            - 保留「减少动效」模式的原有降级逻辑。
+            - 基于 2.9.6 构建，包含此前全部修复。
+
+            ### 安装
+
+            下载下方安装包，双击安装到当前用户目录，无需管理员权限。
+
+            ### 自动更新
+
+            已安装 2.9.x 的客户端会通过 latest.yml 收到本次更新。
+
+            ### 校验
+
+            - 大小：119,152,560 字节
+            - SHA256：9DC343EABAD1DA7BBE8ACE5BF718DC74E23B5E81A0BB4A1E42B8E9AAC0040420
+          files: |
+            release/clipboard-history-manager-2.9.7-setup.exe
+            release/clipboard-history-manager-2.9.7-setup.exe.blockmap
+            release/latest.yml
+          draft: false
+          prerelease: false
+          make_latest: true
