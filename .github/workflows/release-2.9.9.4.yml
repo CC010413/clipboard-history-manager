@@ -1,0 +1,70 @@
+name: Release 2.9.9.4
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-2.9.9.4.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release assets
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          fetch() {
+            out="$1"; url="$2"
+            for i in 1 2 3 4 5; do
+              echo "attempt $i: $out"
+              rm -f "$out"
+              if curl -fL --retry 5 --retry-delay 3 --connect-timeout 30 --speed-time 60 --speed-limit 1024 -o "$out" "$url"; then
+                return 0
+              fi
+              sleep 3
+            done
+            return 1
+          }
+          fetch release/clipboard-history-manager-2.9.9.4-setup.exe "https://aka.doubaocdn.com/s/XBoOqmwELT"
+          fetch release/clipboard-history-manager-2.9.9.4-setup.exe.blockmap "https://aka.doubaocdn.com/s/nYscK1pZ0s"
+          fetch release/latest.yml "https://aka.doubaocdn.com/s/xu2M3VdYkL"
+          ls -lh release
+          echo "B399517E3F933F483C5C1AD2C9886F7503FFFA0AC36B381EDCD1F803B6A65F4C  release/clipboard-history-manager-2.9.9.4-setup.exe" | sha256sum -c -
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.9.9.4
+          name: 2.9.9.4
+          body: |
+            ## 2.9.9.4
+
+            - 时间筛选新增「自定义范围」：可选择开始日期和结束日期，筛选范围为两个日期之间，包含起止日期当天。
+            - 结束日期早于开始日期时自动按较早日到较晚日排序；起止为同一天时只筛当天记录。
+            - 时间按钮显示已选范围（例如 12/15–12/16、12/16），鼠标悬停可查看完整起止日期。
+            - 弹层支持取消、点击外部或按 Esc 关闭；点击「清除筛选」会同步重置自定义范围。
+            - 新增文案已补齐繁体中文、日文、韩文及英文、西语、俄语、德语、法语、葡语、土语、印尼语、印地语。
+
+            ### 安装
+
+            下载下方安装包，双击安装到当前用户目录，无需管理员权限。
+
+            ### 自动更新
+
+            已安装 2.9.x 的客户端会通过 latest.yml 收到本次更新。
+
+            ### 校验
+
+            - 大小：119,167,068 字节
+            - SHA256：B399517E3F933F483C5C1AD2C9886F7503FFFA0AC36B381EDCD1F803B6A65F4C
+          files: |
+            release/clipboard-history-manager-2.9.9.4-setup.exe
+            release/clipboard-history-manager-2.9.9.4-setup.exe.blockmap
+            release/latest.yml
+          draft: false
+          prerelease: false
+          make_latest: true
