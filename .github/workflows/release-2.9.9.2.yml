@@ -1,0 +1,74 @@
+name: Release 2.9.9.2
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-2.9.9.2.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release assets
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          fetch() {
+            out="$1"; url="$2"
+            for i in 1 2 3 4 5; do
+              echo "attempt $i: $out"
+              rm -f "$out"
+              if curl -fL --retry 5 --retry-delay 3 --connect-timeout 30 --speed-time 60 --speed-limit 1024 -o "$out" "$url"; then
+                return 0
+              fi
+              sleep 3
+            done
+            return 1
+          }
+          fetch release/clipboard-history-manager-2.9.9.2-setup.exe "https://aka.doubaocdn.com/s/nVvWxJaUcK"
+          fetch release/clipboard-history-manager-2.9.9.2-setup.exe.blockmap "https://aka.doubaocdn.com/s/8lvHqWBhhr"
+          fetch release/latest.yml "https://aka.doubaocdn.com/s/hoR1iQOr8N"
+          ls -lh release
+          echo "F4D58D73399FD59ED7C966F5D68B73786053585B0EFCC7F35ABF073AF0BDA1E9  release/clipboard-history-manager-2.9.9.2-setup.exe" | sha256sum -c -
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.9.9.2
+          name: 2.9.9.2
+          body: |
+            ## 2.9.9.2
+
+            - 缩略图懒加载、并发限制与本地缩略图缓存，减少大图场景的资源占用。
+            - 新增图片内容哈希去重与「重复图片冷却」，可关闭冷却按内容精确去重。
+            - 灯箱支持缩放、拖动、适应窗口，显示尺寸/格式信息；超大图压缩预览提示，并支持用系统程序打开原图。
+            - 新增 OCR 状态展示、手动重试、复制识别文字、仅筛选含文字图片。
+            - 新增图片存储占用统计与明细，可按大小查看并清理旧原图，保留缩略图、OCR 文字、备注和标签。
+            - 云端图片上传可选原图 / 压缩 / 仅预览，本地始终保留原图；清理后的图片使用缩略图作为云端兜底。
+            - 多选模式新增仅看图片、批量复制图片、图片另存为、仅导出图片，批量复制多图在 Windows 下写入完整文件列表且不会重复记录。
+            - 坏图显示占位与重试/删除入口，不让单张坏图拖慢列表或中断导出。
+            - 修复清理后的原图体积统计、OCR 重试、缺失原图预览等问题。
+
+            ### 安装
+
+            下载下方安装包，双击安装到当前用户目录，无需管理员权限。
+
+            ### 自动更新
+
+            已安装 2.9.x 的客户端会通过 latest.yml 收到本次更新。
+
+            ### 校验
+
+            - 大小：119,162,196 字节
+            - SHA256：F4D58D73399FD59ED7C966F5D68B73786053585B0EFCC7F35ABF073AF0BDA1E9
+          files: |
+            release/clipboard-history-manager-2.9.9.2-setup.exe
+            release/clipboard-history-manager-2.9.9.2-setup.exe.blockmap
+            release/latest.yml
+          draft: false
+          prerelease: false
+          make_latest: true
