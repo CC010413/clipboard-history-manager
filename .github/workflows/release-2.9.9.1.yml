@@ -1,0 +1,72 @@
+name: Release 2.9.9.1
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-2.9.9.1.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release assets
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          fetch() {
+            out="$1"; url="$2"
+            for i in 1 2 3 4 5; do
+              echo "attempt $i: $out"
+              rm -f "$out"
+              if curl -fL --retry 5 --retry-delay 3 --connect-timeout 30 --speed-time 60 --speed-limit 1024 -o "$out" "$url"; then
+                return 0
+              fi
+              sleep 3
+            done
+            return 1
+          }
+          fetch release/clipboard-history-manager-2.9.9.1-setup.exe "https://aka.doubaocdn.com/s/YbSJVc4d9F"
+          fetch release/clipboard-history-manager-2.9.9.1-setup.exe.blockmap "https://aka.doubaocdn.com/s/NHg8cfYmC1"
+          fetch release/latest.yml "https://aka.doubaocdn.com/s/MSOQ7J9RdD"
+          ls -lh release
+          echo "B36B317CB5AA0C93A4410A9A4058241308AD0B97D98F7099858CD9774CAF9CF4  release/clipboard-history-manager-2.9.9.1-setup.exe" | sha256sum -c -
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.9.9.1
+          name: 2.9.9.1
+          body: |
+            ## 2.9.9.1
+
+            - 批量标签增强：支持点选或输入已有标签（回车提交）；新增「移除标签」下拉，可移除指定标签或清空全部标签。
+            - 多选键盘操作：Shift 连选、Ctrl+A 全选、方向键移动、空格切换选中、Delete 批量删除、Esc 退出多选。
+            - 批量删除后 toast 增加「撤销」，可一键把误删记录恢复到原位置。
+            - 选择集自动清理：后台同步或清理导致记录不存在时，自动剔除失效 id，已选数量保持准确。
+            - 大列表多选性能优化：列表卡片使用 React.memo，勾选单条不再整列表重渲染；批量操作增加忙碌态与防重复触发。
+            - 多选栏新增「反选」和明显的「退出多选」按钮。
+            - 兼容四位版本号的自动更新比较，后续可正常收到更新提示。
+
+            ### 安装
+
+            下载下方安装包，双击安装到当前用户目录，无需管理员权限。
+
+            ### 自动更新
+
+            已安装 2.9.x 的客户端会通过 latest.yml 收到本次更新。
+
+            ### 校验
+
+            - 大小：119,155,915 字节
+            - SHA256：B36B317CB5AA0C93A4410A9A4058241308AD0B97D98F7099858CD9774CAF9CF4
+          files: |
+            release/clipboard-history-manager-2.9.9.1-setup.exe
+            release/clipboard-history-manager-2.9.9.1-setup.exe.blockmap
+            release/latest.yml
+          draft: false
+          prerelease: false
+          make_latest: true
